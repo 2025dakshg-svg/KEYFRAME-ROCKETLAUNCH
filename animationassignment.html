@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            rocket launching
+        </title>
+        <style>
+            .background img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;  
+            display: block;
+            }
+            .background{
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+            .earth img{
+                width: 250px;
+                height: 250px;
+                animation: spin 10s infinite linear;
+            }
+            .earth{
+                position: absolute;
+                top: 50%;
+                left: 7%;
+                transform: translate(-50%, -50%);
+            }
+            @keyframes spin {
+              from {transform:rotate(0deg);}
+              to {transform:rotate(360deg);}     
+            }
+            .mars img{
+                width: 300px;
+                height: 300px;
+                animation: spin 10s infinite linear;
+            }
+            .mars{
+                position: absolute;
+                top: 50%;
+                left: 90%;
+                transform: translate(-50%, -50%);
+            }
+            @keyframes spin {
+              from {transform:rotate(0deg);}
+              to {transform:rotate(360deg);}     
+            }
+            svg {
+           position: absolute;
+          
+           pointer-events: none;
+           }
+
+            path {
+             fill: none;
+             stroke: white;
+             stroke-width: 3;
+             stroke-dasharray: 1200;
+             stroke-dashoffset: 0;
+             animation: erasePath 6s linear forwards;
+             }
+
+            .rocket {
+              position: absolute;
+              width: 150px;
+              offset-path: path("M 200 400 Q 700 100 1200 350");
+              offset-rotate: auto;
+              animation: moveRocket 5s linear forwards;
+            }
+
+            .rocket img {
+               width: 90%;
+              }
+
+
+@keyframes moveRocket {
+    from { offset-distance: 0%; }
+    to   { offset-distance: 100%; }
+}
+
+@keyframes erasePath {
+    from { stroke-dashoffset:  0; }
+    to   { stroke-dashoffset: -1200; }
+}   
+
+    
+          
+        </style>
+    </head>
+    <body>
+        <div class ="background">
+            <img src="https://petapixel.com/assets/uploads/2021/12/ESO-rogue-planets-petapixel-3-800x800.jpg" >
+        </div>
+<div class ="earth">
+        <img src ="https://play.inaf.it/wp-content/uploads/2020/07/Terra.png"></div>    
+
+<div class ="mars">
+    <img src ="https://play.inaf.it/wp-content/uploads/2020/07/Marte-150x150.png"></div>        
+</div>     
+<div class ="rocket">
+<img src ="rocket.png">   
+    </div>
+    <svg viewBox="0 0 1400 600">
+        <path d="M 200 400 Q 700 100 1200 350" />
+    </svg>
+
+</body>
+</html>
+ 
